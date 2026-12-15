@@ -1,6 +1,6 @@
 # setup-js
 
-Public composite action that prepares a JavaScript job in one step: it checks the repository out, authenticates Git against GitHub over HTTPS, sets up pnpm and Node, and installs the dependencies with `pnpm install --frozen-lockfile`. It replaces the checkout, `webfactory/ssh-agent`, `pnpm/action-setup`, `actions/setup-node` and `pnpm install` steps that were repeated across the JavaScript workflows. It can be called from public or private repositories.
+Public composite action that prepares a JavaScript job in one step: it checks the repository out, authenticates Git against GitHub over HTTPS, sets up pnpm and Node, and installs the dependencies with `pnpm install --frozen-lockfile --prefer-offline`. It replaces the checkout, `webfactory/ssh-agent`, `pnpm/action-setup`, `actions/setup-node` and `pnpm install` steps that were repeated across the JavaScript workflows. It can be called from public or private repositories.
 
 ## Usage
 

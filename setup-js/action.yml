@@ -80,7 +80,7 @@ runs:
       env:
         GITHUB_TOKEN: ${{ inputs.github-token }}
         GIT_TERMINAL_PROMPT: '0'
-      run: pnpm install --frozen-lockfile
+      run: pnpm install --frozen-lockfile --prefer-offline
     - name: Prune pnpm store
       if: steps.pnpm-cache.outputs.cache-hit != 'true' && steps.pnpm-cache.outputs.cache-matched-key != '' && runner.os == 'Linux'
       shell: bash
