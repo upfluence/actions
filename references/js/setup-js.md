@@ -99,6 +99,6 @@ A pull request check that must run on the head commit instead of the merge commi
 
 | Action | Version |
 | --- | --- |
-| actions/checkout | v6 |
-| pnpm/action-setup | v4 |
-| actions/setup-node | v6 |
+| actions/checkout | v7 |
+| pnpm/action-setup | v5 |
+| actions/setup-node | v7 |

@@ -42,7 +42,7 @@ runs:
       run: |
         echo "::error title=setup-js::the github-token input is required"
         exit 1
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
       with:
         ref: ${{ inputs.ref }}
         fetch-depth: ${{ inputs.fetch-depth }}
@@ -55,10 +55,10 @@ runs:
         git config --global --add url."https://github.com/".insteadOf "git@github.com:"
         git config --global --add url."https://github.com/".insteadOf "git+ssh://git@github.com/"
         git config --global credential.https://github.com.helper '!f() { if [ "$1" = get ]; then printf "%s\n" "username=x-access-token" "password=$GITHUB_TOKEN" ""; fi; }; f'
-    - uses: pnpm/action-setup@v4
+    - uses: pnpm/action-setup@v5
       with:
         version: ${{ inputs.pnpm-version }}
-    - uses: actions/setup-node@v6
+    - uses: actions/setup-node@v7
       with:
         node-version: ${{ inputs.node-version || '20' }}
         registry-url: ${{ inputs.registry-url }}
