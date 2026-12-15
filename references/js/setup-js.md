@@ -97,13 +97,12 @@ A pull request check that must run on the head commit instead of the merge commi
 
 ## Caching
 
-The pnpm content-addressable store (`pnpm store path --silent`) is cached with `actions/cache/restore` and `actions/cache/save`, keyed on OS, architecture, Node version and `**/pnpm-lock.yaml`, with prefix `restore-keys` fallbacks so lockfile updates reuse previously downloaded packages. On partial hits on Linux, `pnpm store prune` runs before saving to drop unreferenced packages from older lockfiles. Saving right after the install persists the cache even when later job steps fail, and keeps packages installed by subsequent steps (such as `ember try`) out of the store cache.
+The pnpm content-addressable store is cached by `pnpm/action-setup` (`cache: true`), which keys on OS, architecture and `pnpm-lock.yaml` with a prefix `restore-keys` fallback so lockfile updates reuse previously downloaded packages.
 
 ## Actions used
 
 | Action | Version |
 | --- | --- |
 | actions/checkout | v7 |
-| pnpm/action-setup | v5 |
+| pnpm/action-setup | v6 |
 | actions/setup-node | v7 |
-| actions/cache | v6 |

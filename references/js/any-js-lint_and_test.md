@@ -46,4 +46,4 @@ default/Wednesday variants, local execution, and required-check migration notes.
 | --- | --- |
 | upfluence/actions/setup-js | master |
 
-`setup-js` pins `actions/checkout`, `pnpm/action-setup`, `actions/setup-node` and `actions/cache`; see [its reference](setup-js.md#actions-used) for the versions.
+`setup-js` pins `actions/checkout`, `pnpm/action-setup` and `actions/setup-node`; see [its reference](setup-js.md#actions-used) for the versions.
