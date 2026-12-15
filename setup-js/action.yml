@@ -62,10 +62,32 @@ runs:
       with:
         node-version: ${{ inputs.node-version || '20' }}
         registry-url: ${{ inputs.registry-url }}
-        cache: pnpm
+    - name: Get pnpm store path
+      id: pnpm-store
+      shell: bash
+      run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+    - name: Restore pnpm store cache
+      id: pnpm-cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: pnpm-${{ runner.os }}-${{ runner.arch }}-node${{ inputs.node-version || '20' }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+        restore-keys: |
+          pnpm-${{ runner.os }}-${{ runner.arch }}-node${{ inputs.node-version || '20' }}-
+          pnpm-${{ runner.os }}-${{ runner.arch }}-
     - name: Install dependencies
       shell: bash
       env:
         GITHUB_TOKEN: ${{ inputs.github-token }}
         GIT_TERMINAL_PROMPT: '0'
       run: pnpm install --frozen-lockfile
+    - name: Prune pnpm store
+      if: steps.pnpm-cache.outputs.cache-hit != 'true' && steps.pnpm-cache.outputs.cache-matched-key != '' && runner.os == 'Linux'
+      shell: bash
+      run: pnpm store prune
+    - name: Save pnpm store cache
+      if: steps.pnpm-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: ${{ steps.pnpm-cache.outputs.cache-primary-key }}

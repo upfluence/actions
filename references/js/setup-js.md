@@ -95,6 +95,10 @@ A pull request check that must run on the head commit instead of the merge commi
 4. Remove any step rewriting `https://github.com/` to `git@github.com:`; it conflicts with the HTTPS rewrite.
 5. Keep the workflow-level `env` the install relies on, for instance `FONTAWESOME_NPM_AUTH_TOKEN`.
 
+## Caching
+
+The pnpm content-addressable store (`pnpm store path --silent`) is cached with `actions/cache/restore` and `actions/cache/save`, keyed on OS, architecture, Node version and `**/pnpm-lock.yaml`, with prefix `restore-keys` fallbacks so lockfile updates reuse previously downloaded packages. On partial hits on Linux, `pnpm store prune` runs before saving to drop unreferenced packages from older lockfiles. Saving right after the install persists the cache even when later job steps fail, and keeps packages installed by subsequent steps (such as `ember try`) out of the store cache.
+
 ## Actions used
 
 | Action | Version |
@@ -102,3 +106,4 @@ A pull request check that must run on the head commit instead of the merge commi
 | actions/checkout | v7 |
 | pnpm/action-setup | v5 |
 | actions/setup-node | v7 |
+| actions/cache | v6 |
