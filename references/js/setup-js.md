@@ -1,6 +1,6 @@
 # setup-js
 
-Public composite action that prepares a JavaScript job in one step: it checks the repository out, authenticates Git against GitHub over HTTPS, sets up pnpm and Node, and installs the dependencies with `pnpm install --frozen-lockfile`. It replaces the checkout, `webfactory/ssh-agent`, `pnpm/action-setup`, `actions/setup-node` and `pnpm install` steps that were repeated across the JavaScript workflows. It can be called from public or private repositories.
+Public composite action that prepares a JavaScript job in one step: it checks the repository out, authenticates Git against GitHub over HTTPS, sets up pnpm and Node, and installs the dependencies with `pnpm install --frozen-lockfile --prefer-offline`. It replaces the checkout, `webfactory/ssh-agent`, `pnpm/action-setup`, `actions/setup-node` and `pnpm install` steps that were repeated across the JavaScript workflows. It can be called from public or private repositories.
 
 ## Usage
 
@@ -95,10 +95,14 @@ A pull request check that must run on the head commit instead of the merge commi
 4. Remove any step rewriting `https://github.com/` to `git@github.com:`; it conflicts with the HTTPS rewrite.
 5. Keep the workflow-level `env` the install relies on, for instance `FONTAWESOME_NPM_AUTH_TOKEN`.
 
+## Caching
+
+The pnpm content-addressable store is cached by `pnpm/action-setup` (`cache: true`), which keys on OS, architecture and `pnpm-lock.yaml` with a prefix `restore-keys` fallback so lockfile updates reuse previously downloaded packages.
+
 ## Actions used
 
 | Action | Version |
 | --- | --- |
-| actions/checkout | v6 |
-| pnpm/action-setup | v4 |
-| actions/setup-node | v6 |
+| actions/checkout | v7 |
+| pnpm/action-setup | v6 |
+| actions/setup-node | v7 |
