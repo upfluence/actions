@@ -32,6 +32,10 @@ inputs:
     description: "keep the checkout token in the Git config, needed by jobs that push commits"
     required: false
     default: "false"
+  warm-up-chrome:
+    description: "start Chrome in the background first, so that its slow first start on a fresh runner overlaps the install; for jobs that run browser tests"
+    required: false
+    default: "false"
 
 runs:
   using: "composite"
@@ -42,6 +46,13 @@ runs:
       run: |
         echo "::error title=setup-js::the github-token input is required"
         exit 1
+    - name: Warm up Chrome
+      if: inputs.warm-up-chrome == 'true' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        if command -v google-chrome > /dev/null; then
+          nohup timeout 60 google-chrome --headless --no-sandbox --dump-dom about:blank > /dev/null 2>&1 &
+        fi
     - uses: actions/checkout@v7
       with:
         ref: ${{ inputs.ref }}

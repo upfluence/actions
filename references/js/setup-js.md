@@ -31,6 +31,7 @@ The action does the checkout, so call it before any step that needs the reposito
 | `fetch-depth` | `1` | Number of commits to fetch; `0` fetches the whole history. |
 | `checkout-token` | `github.token` | Token used by the checkout. |
 | `persist-credentials` | `false` | Keep the checkout token in the Git config for the rest of the job. |
+| `warm-up-chrome` | `false` | Start Chrome in the background before the checkout, for jobs that run browser tests. |
 
 ## Git authentication
 
@@ -70,6 +71,22 @@ Credentials are not persisted by default. A job that pushes commits sets `persis
 ```
 
 A pull request check that must run on the head commit instead of the merge commit sets `ref: ${{ github.event.pull_request.head.sha }}`.
+
+## Chrome warm-up
+
+On a fresh GitHub-hosted runner, the first start of Chrome often takes 10 to 20 s instead of about 2 s, and the tests wait for it. A job that runs tests in Chrome sets `warm-up-chrome: 'true'`, so that this first start happens in the background during the install:
+
+```yaml
+- uses: upfluence/actions/setup-js@master
+  with:
+    github-token: ${{ secrets.PAT_TOKEN }}
+    node-version: ${{ vars.NODE_VERSION }}
+    pnpm-version: ${{ vars.PNPM_VERSION }}
+    warm-up-chrome: 'true'
+- run: pnpm test:ember
+```
+
+Chrome loads a blank page and exits by itself; it is stopped after 60 s if it hangs. The step cannot fail the job, and does nothing on a runner that is not Linux or has no `google-chrome`. Leave it off for lint, typecheck and release jobs, which do not open a browser.
 
 ## Publishing
 
