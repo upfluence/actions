@@ -47,6 +47,7 @@ jobs:
           github-token: ${{ secrets.PAT_TOKEN }}
           node-version: ${{ inputs.node-version || vars.NODE_VERSION || '20' }}
           pnpm-version: ${{ vars.PNPM_VERSION }}
+          warm-up-chrome: "true"
       - name: Test current dependencies
         env:
           TEST_COMMAND: ${{ matrix.variant.command }}
@@ -71,6 +72,7 @@ jobs:
           github-token: ${{ secrets.PAT_TOKEN }}
           node-version: ${{ inputs.node-version || vars.NODE_VERSION || '20' }}
           pnpm-version: ${{ vars.PNPM_VERSION }}
+          warm-up-chrome: "true"
       - name: Test additional dependency scenario
         working-directory: ${{ inputs.ember-try-working-directory }}
         env:

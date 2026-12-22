@@ -117,6 +117,8 @@ Use `secrets: inherit`: private registry installs use the caller's `PAT_TOKEN` a
 
 Each job's setup (checkout, the Git authentication described below, pnpm, Node and
 the frozen-lockfile install) is done by the [`setup-js`](setup-js.md) composite action.
+Its [Chrome warm-up](setup-js.md#chrome-warm-up) is always on here, since every job runs
+browser tests.
 
 GitHub SSH-style Git dependencies are rewritten to HTTPS and authenticated with
 `PAT_TOKEN`, which must have read access to those repositories. A Git credential
