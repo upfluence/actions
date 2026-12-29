@@ -67,6 +67,7 @@ runs:
         git config --global --add url."https://github.com/".insteadOf "git+ssh://git@github.com/"
         git config --global credential.https://github.com.helper '!f() { if [ "$1" = get ]; then printf "%s\n" "username=x-access-token" "password=$GITHUB_TOKEN" ""; fi; }; f'
     - uses: pnpm/action-setup@v6
+      id: pnpm
       with:
         version: ${{ inputs.pnpm-version }}
         cache: true
@@ -80,3 +81,9 @@ runs:
         GITHUB_TOKEN: ${{ inputs.github-token }}
         GIT_TERMINAL_PROMPT: "0"
       run: pnpm install --frozen-lockfile --prefer-offline
+    # Building an unreleased git dependency leaves its dev dependencies in the store, and later lockfiles inherit them.
+    # Linux only: pnpm hard-links the packages there, which is how the prune knows that they are in use.
+    - name: Prune the pnpm store
+      if: steps.pnpm.outputs.cache-hit != 'true' && runner.os == 'Linux'
+      shell: bash
+      run: pnpm store prune || echo "::warning title=setup-js::the pnpm store could not be pruned"
