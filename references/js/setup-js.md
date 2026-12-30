@@ -116,6 +116,8 @@ Chrome loads a blank page and exits by itself; it is stopped after 60 s if it ha
 
 The pnpm content-addressable store is cached by `pnpm/action-setup` (`cache: true`), which keys on OS, architecture and `pnpm-lock.yaml` with a prefix `restore-keys` fallback so lockfile updates reuse previously downloaded packages.
 
+When the lockfile has no cache of its own yet, `pnpm store prune` runs right after the install, so that the job saves only what the project uses. Without it the cache keeps growing: a dependency installed from an unreleased commit is built on the runner, which adds its own dev dependencies to the store, and the fallback passes them on to the next lockfiles. The prune takes a few seconds, and only on Linux: it relies on the hard links pnpm creates between the store and `node_modules`.
+
 ## Actions used
 
 | Action | Version |
